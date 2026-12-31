@@ -21,6 +21,7 @@ namespace {
 struct Model {
   std::shared_ptr<ext::TtsRunner> runner;
   std::string name;
+  std::string backend;
   std::string default_voice;
   std::vector<std::string> voices;
   std::vector<GufoServeBytes> voice_bytes;
@@ -155,6 +156,8 @@ bool Speak(void* context, const GufoTtsInput* input,
 const ext::TtsProvider* SelectTtsProvider(const TtsModelOptions& options,
                                           std::string* error) {
   const std::string root = options.model_root.string();
+  const std::string requested_id =
+      options.model_id.empty() ? root : options.model_id;
   const ext::TtsProvider* provider = nullptr;
   if (!options.model_root.empty())
     provider = ext::ProbeTtsProvider(root);
@@ -162,7 +165,7 @@ const ext::TtsProvider* SelectTtsProvider(const TtsModelOptions& options,
     provider = ext::FindTtsProvider(options.model_id);
   if (options.validate_model &&
       (!provider || !provider->probe || !provider->probe(root))) {
-    *error = "Qwen3-TTS service requires a supported 1.7B model";
+    *error = "no TTS provider recognized the model for " + requested_id;
     return nullptr;
   }
   return provider;
@@ -196,6 +199,7 @@ GufoTtsModel TtsModelTable(std::shared_ptr<ext::TtsRunner> runner) {
   auto model = std::make_unique<Model>();
   const auto conditioning = runner->Conditioning();
   model->name = runner->ModelId();
+  model->backend = runner->BackendName();
   model->default_voice = conditioning.default_voice;
   model->voices = runner->Voices();
   for (const auto& voice : model->voices)
@@ -207,7 +211,7 @@ GufoTtsModel TtsModelTable(std::shared_ptr<ext::TtsRunner> runner) {
     delete static_cast<Model*>(context);
   };
   table.name = ServeBytes(model->name);
-  table.backend = ServeBytes("native-hip");
+  table.backend = ServeBytes(model->backend);
   table.sample_rate = loaded.SampleRate();
   table.variant = VariantOf(loaded.Variant());
   table.unconditioned = conditioning.unconditioned;

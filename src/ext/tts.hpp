@@ -185,6 +185,8 @@ public:
   /// Public model ID when the service names none; empty keeps the core
   /// default.
   [[nodiscard]] virtual std::string ModelId() const { return {}; }
+  /// Execution backend reported by the provider, not a dispatch qualification.
+  [[nodiscard]] virtual std::string BackendName() const { return "native-hip"; }
   /// The runner admits concurrent Synthesize calls itself (for example by
   /// batching them), so the service does not serialize requests.
   [[nodiscard]] virtual bool Concurrent() const { return false; }

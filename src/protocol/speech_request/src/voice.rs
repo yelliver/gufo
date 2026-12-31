@@ -39,7 +39,7 @@ pub fn select<'a>(
     };
     let speaker = voice.map_or(fallback, str::as_bytes);
     if !listed(conditioning, speaker) {
-        return bad_request("invalid_voice", "unsupported Qwen3-TTS voice");
+        return bad_request("invalid_voice", "unsupported TTS voice");
     }
     if mistyped(root, "language") {
         return bad_request("invalid_parameter_type", "'language' must be a string");

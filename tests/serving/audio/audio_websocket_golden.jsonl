@@ -431,7 +431,7 @@
 {"case":"tts.config","dir":"in","text":"{\"type\":\"session.config\",\"response_format\":\"mp3\"}"}
 {"case":"tts.config","dir":"out","text":"{\"type\":\"error\",\"message\":\"{\\\"error\\\":{\\\"message\\\":\\\"'response_format' must be 'wav' or 'pcm'\\\",\\\"type\\\":\\\"invalid_request_error\\\",\\\"code\\\":\\\"invalid_response_format\\\"}}\"}"}
 {"case":"tts.config","dir":"in","text":"{\"type\":\"session.config\",\"voice\":\"nobody\"}"}
-{"case":"tts.config","dir":"out","text":"{\"type\":\"error\",\"message\":\"{\\\"error\\\":{\\\"message\\\":\\\"unsupported Qwen3-TTS voice\\\",\\\"type\\\":\\\"invalid_request_error\\\",\\\"code\\\":\\\"invalid_voice\\\"}}\"}"}
+{"case":"tts.config","dir":"out","text":"{\"type\":\"error\",\"message\":\"{\\\"error\\\":{\\\"message\\\":\\\"unsupported TTS voice\\\",\\\"type\\\":\\\"invalid_request_error\\\",\\\"code\\\":\\\"invalid_voice\\\"}}\"}"}
 {"case":"tts.config","dir":"in","text":"{\"type\":\"session.config\",\"model\":\"other\"}"}
 {"case":"tts.config","dir":"out","text":"{\"type\":\"error\",\"message\":\"{\\\"error\\\":{\\\"message\\\":\\\"unsupported audio speech model\\\",\\\"type\\\":\\\"invalid_request_error\\\",\\\"code\\\":\\\"invalid_model\\\"}}\"}"}
 {"case":"tts.config","dir":"in","text":"{\"type\":\"session.config\",\"speed\":2}"}

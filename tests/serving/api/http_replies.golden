@@ -11115,7 +11115,7 @@ Content-Length: 105\r\n
 Connection: close\r\n
 Date: <date>\r\n
 \r\n
-{"error":{"message":"unsupported Qwen3-TTS voice","type":"invalid_request_error","code":"invalid_voice"}}
+{"error":{"message":"unsupported TTS voice","type":"invalid_request_error","code":"invalid_voice"}}
 --- "input":"a": POST /v1/audio/speech
 HTTP/1.1 500 Internal Server Error\r\n
 Content-Type: application/json\r\n

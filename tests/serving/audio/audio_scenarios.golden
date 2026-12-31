@@ -419,9 +419,9 @@ calls, concurrent=1:
   a runner that throws: threw runner threw error='stale' samples=2 rate=1 polls=0
   after the failures: ok error='stale' samples=3 rate=24000 polls=1
 no provider:
-  ready=0 error='Qwen3-TTS service requires a supported 1.7B model' id='first' backend=native-hip rate=24000 variant=2 text_streaming=0
+  ready=0 error='no TTS provider recognized the model for first' id='first' backend=native-hip rate=24000 variant=2 text_streaming=0
     voices= aliases= serves=01010000
-  a call: failed error='Qwen3-TTS service requires a supported 1.7B model' samples=2 rate=1 polls=0
+  a call: failed error='no TTS provider recognized the model for first' samples=2 rate=1 polls=0
   a call without outputs: failed error='stale' samples=2 rate=1 polls=0
 no provider and no runner:
   ready=0 error='TTS provider not available for model: models/none' id='first' backend=native-hip rate=24000 variant=2 text_streaming=0
@@ -553,7 +553,7 @@ another model: 400 Bad Request
   log: 
   asked: nothing
 another voice: 400 Bad Request
-  body: {"error":{"message":"unsupported Qwen3-TTS voice","type":"invalid_request_error","code":"invalid_voice"}}
+  body: {"error":{"message":"unsupported TTS voice","type":"invalid_request_error","code":"invalid_voice"}}
   log: 
   asked: nothing
 no reference: 400 Bad Request
@@ -1372,7 +1372,7 @@ an unknown model:
   | probe fake
   | probe other
   | probe bare
-  | Error enabling Qwen3-TTS service: Qwen3-TTS service requires a supported 1.7B model
+  | Error enabling Qwen3-TTS service: no TTS provider recognized the model for <base>/unknown
   | [ERROR] [loader] event=load_failed kind=tts rss_mib=N host_available_mib=N
   exit=1 usage=0
 an unknown model with a provider's name:
@@ -1385,7 +1385,7 @@ an unknown model with a provider's name:
   | probe other
   | probe bare
   | probe fake
-  | Error enabling Qwen3-TTS service: Qwen3-TTS service requires a supported 1.7B model
+  | Error enabling Qwen3-TTS service: no TTS provider recognized the model for fake-tts
   | [ERROR] [loader] event=load_failed kind=tts rss_mib=N host_available_mib=N
   exit=1 usage=0
 a probe that throws:
